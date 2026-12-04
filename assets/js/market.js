@@ -1,9 +1,9 @@
 /* GENERATED FILE — do not edit by hand.
    Written by tools/fetch_market.py via .github/workflows/update-market.yml.
    Any edit here is overwritten on the next run. Curated fallbacks live in data.js.
-   Generated 2026-12-03T21:35Z. */
+   Generated 2026-12-04T11:05Z. */
 window.MARKET = {
- "generated": "2026-12-03T21:35Z",
+ "generated": "2026-12-04T11:05Z",
  "heat": {
   "window": "60-day rolling, daily returns",
   "assets": [
@@ -243,39 +243,39 @@ window.MARKET = {
    "src": "yahoo:^GSPC"
   },
   "CHN": {
-   "v": -12.7,
-   "asof": "2026-12-02",
+   "v": -14.2,
+   "asof": "2026-12-04",
    "src": "yahoo:510300.SS"
   },
   "JPN": {
-   "v": 17.0,
-   "asof": "2026-12-03",
+   "v": 14.9,
+   "asof": "2026-12-04",
    "src": "yahoo:1306.T",
    "proxy": "TOPIX tracker"
   },
   "IND": {
-   "v": -1.8,
-   "asof": "2026-12-02",
+   "v": -1.6,
+   "asof": "2026-12-04",
    "src": "yahoo:^NSEI"
   },
   "DEU": {
-   "v": 5.4,
-   "asof": "2026-12-03",
+   "v": 5.7,
+   "asof": "2026-12-04",
    "src": "yahoo:^GDAXI"
   },
   "GBR": {
-   "v": 10.0,
-   "asof": "2026-12-03",
+   "v": 10.5,
+   "asof": "2026-12-04",
    "src": "yahoo:^FTSE"
   },
   "FRA": {
-   "v": 2.7,
-   "asof": "2026-12-03",
+   "v": 2.8,
+   "asof": "2026-12-04",
    "src": "yahoo:^FCHI"
   },
   "ITA": {
-   "v": 11.5,
-   "asof": "2026-12-03",
+   "v": 11.1,
+   "asof": "2026-12-04",
    "src": "yahoo:FTSEMIB.MI"
   },
   "CAN": {
@@ -289,18 +289,18 @@ window.MARKET = {
    "src": "yahoo:^BVSP"
   },
   "KOR": {
-   "v": 26.9,
-   "asof": "2026-12-02",
+   "v": 24.4,
+   "asof": "2026-12-04",
    "src": "yahoo:^KS11"
   },
   "AUS": {
-   "v": 4.7,
-   "asof": "2026-12-03",
+   "v": 5.1,
+   "asof": "2026-12-04",
    "src": "yahoo:^AXJO"
   },
   "ESP": {
-   "v": 13.2,
-   "asof": "2026-12-03",
+   "v": 13.1,
+   "asof": "2026-12-04",
    "src": "yahoo:^IBEX"
   },
   "MEX": {
@@ -309,48 +309,48 @@ window.MARKET = {
    "src": "yahoo:^MXX"
   },
   "IDN": {
-   "v": -37.2,
-   "asof": "2026-12-02",
+   "v": -37.4,
+   "asof": "2026-12-04",
    "src": "yahoo:^JKSE"
   },
   "NLD": {
-   "v": 17.4,
-   "asof": "2026-12-03",
+   "v": 17.6,
+   "asof": "2026-12-04",
    "src": "yahoo:^AEX"
   },
   "CHE": {
-   "v": 14.0,
-   "asof": "2026-12-03",
+   "v": 14.5,
+   "asof": "2026-12-04",
    "src": "yahoo:^SSMI"
   },
   "TWN": {
-   "v": 42.4,
-   "asof": "2026-12-02",
+   "v": 41.4,
+   "asof": "2026-12-04",
    "src": "yahoo:^TWII"
   },
   "TUR": {
-   "v": -1.4,
-   "asof": "2026-12-02",
+   "v": -3.3,
+   "asof": "2026-12-04",
    "src": "yahoo:XU100.IS"
   },
   "SGP": {
-   "v": 7.0,
-   "asof": "2026-12-02",
+   "v": 7.8,
+   "asof": "2026-12-04",
    "src": "yahoo:^STI"
   },
   "HKG": {
-   "v": -11.6,
-   "asof": "2026-12-02",
+   "v": -13.1,
+   "asof": "2026-12-04",
    "src": "yahoo:^HSI"
   },
   "SWE": {
-   "v": 16.6,
-   "asof": "2026-12-03",
+   "v": 16.5,
+   "asof": "2026-12-04",
    "src": "yahoo:^OMX"
   },
   "ZAF": {
-   "v": -5.7,
-   "asof": "2026-12-03",
+   "v": -6.2,
+   "asof": "2026-12-04",
    "src": "yahoo:^J200.JO"
   },
   "ARE": {
