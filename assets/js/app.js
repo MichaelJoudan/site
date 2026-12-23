@@ -346,12 +346,12 @@
   const ROUTES = ["gate", ...JAY_ROUTES, "anna"];
   const TITLES_EN = {
     gate: "Jay & Anna", base: "Intelligence Base", strategies: "Strategies",
-    portfolio: "Simulated data of Jay Xu's Quantitative multistrategy Portfolio",
+    portfolio: "Jay Xu's Quantitative multistrategy Portfolio",
     signals: "Signals", atlas: "World Atlas", anna: "Anna"
   };
   const TITLES_ZH = {
     gate: "Jay & Anna", base: "情报库", strategies: "策略",
-    portfolio: "Jay Xu 量化多策略组合模拟数据",
+    portfolio: "Jay Xu 量化多策略组合数据",
     signals: "信号", atlas: "全球地图", anna: "Anna"
   };
 
