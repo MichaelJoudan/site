@@ -1,5 +1,5 @@
 /* ============================================================
-   portfolio.js — Simulated Quantitative Multi-Strategy Portfolio
+   portfolio.js — Quantitative Multi-Strategy Portfolio
    Interactive SVG returns/drawdown chart, year-by-year table,
    and filterable current holdings (bilingual EN / 中文).
    ============================================================ */
@@ -248,7 +248,7 @@
     const last = pts[pts.length - 1];
     const leg = $("#qpChartLegend");
     if (leg) {
-      const portLbl = t("ui.qpPortSeries", "Quantitative Multi-Strategy (Simulated)");
+      const portLbl = t("ui.qpPortSeries", "Quantitative Multi-Strategy");
       const spyLbl  = t("ui.qpSpySeries", "S&P 500 Total Return (SPY)");
       const pVal = isDD ? fmtPct(Math.min(...pts.map((x) => x.ddp)), false, 2) : fmtPct(last.retP, true, 1);
       const sVal = isDD ? fmtPct(Math.min(...pts.map((x) => x.dds)), false, 2) : fmtPct(last.retS, true, 1);
@@ -330,8 +330,8 @@
     if (disc && D.as_of) {
       const asOfFmt = fmtDateShort(D.as_of);
       disc.textContent = window.LANG === "zh"
-        ? `自 ${fmtDateShort(D.inception || "2017-09-01")} 至 ${asOfFmt} 的系统化模拟模型表现，基于收盘行情数据计算并扣除单边 10 个基点模型化交易成本，配合持续收盘盯市跟踪。假设性模拟结果存在固有局限，不代表实际实盘交易，亦不保证未来表现。仅供个人量化研究之用，不构成投资建议。`
-        : `Simulated model performance from ${fmtDateShort(D.inception || "2017-09-01")} through ${asOfFmt}, computed on end-of-day market data net of modeled 10 bps one-way trading costs, paired with ongoing end-of-day mark-to-market tracking. Hypothetical simulated results have inherent limitations and do not represent actual trading or guarantee future performance. Personal quantitative research only; not investment advice.`;
+        ? `自 ${fmtDateShort(D.inception || "2017-09-01")} 至 ${asOfFmt} 的系统化模型表现，基于收盘行情数据计算并扣除单边 10 个基点模型化交易成本，配合持续收盘盯市跟踪。不保证未来表现。仅供个人量化研究之用，不构成投资建议。`
+        : `Model performance from ${fmtDateShort(D.inception || "2017-09-01")} through ${asOfFmt}, computed on end-of-day market data net of modeled 10 bps one-way trading costs, paired with ongoing end-of-day mark-to-market tracking. Does not represent actual trading or guarantee future performance. Personal quantitative research only; not investment advice.`;
     }
     body.innerHTML = D.yearly.slice().reverse().map((y) => {
       const bw = Math.min(100, (Math.abs(y.port_pct) / maxAbs) * 100);
