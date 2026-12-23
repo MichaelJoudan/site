@@ -1,0 +1,50 @@
+name: Update quant portfolio
+
+# Runs automatically whenever you upload a new Excel/CSV NAV file or edit
+# portfolio_updates/positions.json on GitHub.
+# You can also trigger it manually: Actions tab → "Update quant portfolio" → Run workflow.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "portfolio_updates/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quant-portfolio
+  cancel-in-progress: false
+
+jobs:
+  rebuild-portfolio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+        # No pip install required: tools/update_portfolio.py includes a built-in .xlsx XML reader.
+
+      - name: Rebuild assets/js/portfolio_data.js
+        run: python3 tools/update_portfolio.py
+
+      - name: Commit updated portfolio dataset
+        run: |
+          git config user.name  "portfolio-updater bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/js/portfolio_data.js
+          if git diff --staged --quiet; then
+            echo "No change in portfolio_data.js — nothing to commit."
+          else
+            git commit -m "Update quant portfolio data ($(date -u +%Y-%m-%d))"
+            git push
+            echo "Committed and pushed. jayandanna.com will redeploy in ~1 minute."
+          fi

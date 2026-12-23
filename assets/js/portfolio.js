@@ -315,12 +315,29 @@
     const body = $("#qpYearBody");
     if (!body) return;
     const maxAbs = Math.max(10, ...D.yearly.map((y) => Math.max(Math.abs(y.port_pct), Math.abs(y.spy_pct))));
+    const firstYr = D.yearly.length ? D.yearly[0].year : 2017;
+    const lastRow = D.yearly.length ? D.yearly[D.yearly.length - 1] : null;
+    const yrTitle = $('[data-i18n="qpYearTitle"]');
+    if (yrTitle && lastRow) {
+      const endLbl = window.LANG === "zh"
+        ? String(lastRow.label || lastRow.year).replace(" YTD", " 年初至今")
+        : String(lastRow.label || lastRow.year);
+      yrTitle.textContent = window.LANG === "zh"
+        ? `年度业绩拆分（${firstYr} – ${endLbl}）`
+        : `Performance by year (${firstYr} – ${endLbl})`;
+    }
+    const disc = $('[data-i18n="qpDisclaimer"]');
+    if (disc && D.as_of) {
+      const asOfFmt = fmtDateShort(D.as_of);
+      disc.textContent = window.LANG === "zh"
+        ? `自 ${fmtDateShort(D.inception || "2017-09-01")} 至 ${asOfFmt} 的系统化模拟模型表现，基于收盘行情数据计算并扣除单边 10 个基点模型化交易成本，配合持续收盘盯市跟踪。假设性模拟结果存在固有局限，不代表实际实盘交易，亦不保证未来表现。仅供个人量化研究之用，不构成投资建议。`
+        : `Simulated model performance from ${fmtDateShort(D.inception || "2017-09-01")} through ${asOfFmt}, computed on end-of-day market data net of modeled 10 bps one-way trading costs, paired with ongoing end-of-day mark-to-market tracking. Hypothetical simulated results have inherent limitations and do not represent actual trading or guarantee future performance. Personal quantitative research only; not investment advice.`;
+    }
     body.innerHTML = D.yearly.slice().reverse().map((y) => {
       const bw = Math.min(100, (Math.abs(y.port_pct) / maxAbs) * 100);
       const isPos = y.port_pct >= 0;
-      const lbl = y.year === 2017
-        ? (window.LANG === "zh" ? "2017*" : "2017*")
-        : (y.year === 2026 ? (window.LANG === "zh" ? "2026 年初至今" : "2026 YTD") : String(y.year));
+      const rawLbl = String(y.label || y.year);
+      const lbl = window.LANG === "zh" ? rawLbl.replace(" YTD", " 年初至今") : rawLbl;
       return `<tr>
         <td><strong>${lbl}</strong></td>
         <td class="num ${isPos ? "pos" : "neg"}"><strong>${fmtPct(y.port_pct, true, 2)}</strong></td>
