@@ -17,9 +17,9 @@ window.META = {
   owner: "Jay",
   role: "Portfolio Analyst",
   city: "Singapore",
-  asof: "August 2026",
-  tagline: "Twenty-six equity markets, a correlation framework refreshed each session, "
-         + "and a documented library of derivative and structured-product strategies.",
+  asof: "December 2026",
+  tagline: "Systematic quantitative multi-strategy research, twenty-six equity markets, a correlation framework refreshed each session, "
+         + "and a documented library of quantitative, derivative and structured-product strategies.",
   email: "",            // an address here turns on the footer link
   linkedin: "",         // full URL
   github: ""            // full URL
@@ -44,10 +44,10 @@ window.PEOPLE = [
     tone: "a",
     role: "Multi-asset research · Singapore",
     // No employer name by design — see the compliance note in the launch guide.
-    summary: "Cross-asset research and derivative strategy documentation. Twenty-six equity "
-           + "markets, a rolling correlation framework, and a strategy library covering "
-           + "volatility, structured products and portfolio construction.",
-    chips: ["Derivatives", "Structured products", "Cross-asset macro"],
+    summary: "Quantitative multi-strategy research, cross-asset analytics and derivative strategy documentation. "
+           + "Simulated systematic portfolio tracking, twenty-six equity markets, a rolling correlation framework, "
+           + "and a strategy library covering systematic alpha, volatility and portfolio construction.",
+    chips: ["Quantitative strategies", "Derivatives", "Structured products", "Cross-asset macro"],
     cta: "View research",
     route: "base",
     ready: true
@@ -243,6 +243,20 @@ window.METRICS = [
    payoff: one of the shapes drawn in app.js (PAYOFFS)
    ------------------------------------------------------------ */
 window.STRATEGIES = [
+  { id:"macro_regime", name:"Adaptive multi-regime macro core allocation", payoff:"regime_core",
+    thesis:"Dynamically steer core equity risk across calm, elevated-stress and crisis market states using online Bayesian change-point inference over cross-asset stress indicators.",
+    detail:"Aggregates implied volatility structure, corporate credit-spread momentum and equity trend dynamics inside a strictly causal, expanding-window state-space filter. Transitions rotate core capital across broad market beta, option-hedged equity overlays and short-duration Treasury liquidity while enforcing dwell periods, hysteresis buffers and sleeve drift deadbands to suppress noise-driven turnover. Exact factor weightings, quantile thresholds and calibration windows are kept proprietary.",
+    metrics:[["Architecture","Online Bayesian regime inference"],["Signal families","Volatility, credit spreads, trend"],["Execution vehicles","Index ETF, hedged equity, T-bills"],["Turnover controls","Hysteresis, dwell & drift deadband"]],
+    risks:"Exogenous gap shocks can reprice markets faster than periodic regime confirmation, while defensive hedged equity overlays surrender upside participation during sharp V-shaped recoveries.",
+    tags:["Quantitative","Macro regime","Systematic"] },
+
+  { id:"pead_equity", name:"Systematic post-earnings drift & fundamental selection", payoff:"pead_drift",
+    thesis:"Harvest post-earnings behavioral underreaction through a concentrated, equal-weighted US equity sleeve filtered for profitability, trend alignment and institutional liquidity.",
+    detail:"Evaluates liquid US common equities using point-in-time earnings surprises, decaying post-announcement drift dynamics, risk-adjusted price momentum and multi-quarter profitability gates. Monthly construction enforces a pre-execution signal lockout, rank-buffer hysteresis to preserve compounding winners and deterministic exit rules whenever trend, liquidity or volatility floors are breached. Proprietary ranking weights and cutoff parameters are withheld.",
+    metrics:[["Universe","Liquid US common equities"],["Alpha drivers","Earnings drift & trend momentum"],["Construction","Equal-weight with rank hysteresis"],["Cadence","Monthly signal lock & rebalance"]],
+    risks:"Concentrated earnings-momentum baskets remain vulnerable to abrupt factor rotations or crowded momentum unwinds, making integration alongside a defensive macro core essential.",
+    tags:["Quantitative","US Equities","Systematic"] },
+
   { id:"vrp", name:"Systematic volatility risk premium", payoff:"short_put",
     thesis:"Harvest the spread between implied and realised variance through short-dated index optionality, sized so that a tail event does not impair the mandate.",
     detail:"Cash-collateralised short puts and put spreads on major indices, seven to forty-five days to expiry. Entry is conditioned on the percentile of the implied-realised spread and the slope of the volatility term structure rather than on a directional view. Positions are closed when the front of the curve inverts.",
@@ -303,7 +317,7 @@ window.STRATEGIES = [
 window.SKILLS = [
   ["Derivatives and volatility", 92, "Option pricing, greeks, surface construction, volatility premium strategy design"],
   ["Structured products", 90, "Autocallables, barrier reverse convertibles, fixed coupon notes: decomposition, valuation, term-sheet review"],
-  ["Quantitative portfolio construction", 85, "Kelly sizing, mean-variance optimisation, covariance shrinkage, drawdown budgeting"],
+  ["Quantitative portfolio construction", 89, "Regime-switching allocators, systematic equity factors, Kelly sizing, covariance shrinkage, drawdown budgeting"],
   ["Python and data tooling", 84, "pandas, NumPy, backtesting, Monte Carlo, reporting automation"],
   ["Macro and cross-asset research", 80, "Rates, FX, commodities, regime and correlation analysis"],
   ["Bloomberg, Pine Script, Excel", 88, "Terminal workflows, custom indicators, valuation models"]
