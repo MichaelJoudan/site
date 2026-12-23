@@ -32,7 +32,7 @@ window.META = {
 window.GATE = {
   eyebrow: "Two people, one address",
   title: "Who are you here for?",
-  sub: "Pick a side. Nothing here is shared — each half belongs to the person whose name is on it.",
+  sub: "Pick a side. ",
   foot: "Personal sites. Not investment advice, and not the views of any employer."
 };
 
@@ -45,7 +45,7 @@ window.PEOPLE = [
     role: "Multi-asset research · Singapore",
     // No employer name by design — see the compliance note in the launch guide.
     summary: "Quantitative multi-strategy research, cross-asset analytics and derivative strategy documentation. "
-           + "Simulated systematic portfolio tracking, twenty-six equity markets, a rolling correlation framework, "
+           + "Systematic portfolio tracking, twenty-six equity markets, a rolling correlation framework, "
            + "and a strategy library covering systematic alpha, volatility and portfolio construction.",
     chips: ["Quantitative strategies", "Derivatives", "Structured products", "Cross-asset macro"],
     cta: "View research",
@@ -74,7 +74,7 @@ window.PEOPLE = [
 window.ANNA = {
   eyebrow: "Reserved",
   title: "Anna's half",
-  lede: "Nothing here yet — on purpose. This page is a placeholder holding the space until Anna decides what belongs in it.",
+  lede: "This page is a placeholder holding the space until Anna decides what belongs in it.",
   slots: [
     ["A first page", "Whatever she wants people to see first — an introduction, a piece of work, a single image."],
     ["Something she makes", "Writing, photographs, recipes, a project log. The layout follows the content, not the other way around."],
