@@ -342,14 +342,16 @@
   }
 
   /* ---------- Routing (hash) ---------- */
-  const JAY_ROUTES = ["base", "strategies", "signals", "atlas"];
+  const JAY_ROUTES = ["base", "strategies", "portfolio", "signals", "atlas"];
   const ROUTES = ["gate", ...JAY_ROUTES, "anna"];
   const TITLES_EN = {
     gate: "Jay & Anna", base: "Intelligence Base", strategies: "Strategies",
+    portfolio: "Simulated data of Jay Xu's Quantitative multistrategy Portfolio",
     signals: "Signals", atlas: "World Atlas", anna: "Anna"
   };
   const TITLES_ZH = {
     gate: "Jay & Anna", base: "情报库", strategies: "策略",
+    portfolio: "Jay Xu 量化多策略组合模拟数据",
     signals: "信号", atlas: "全球地图", anna: "Anna"
   };
 
@@ -497,6 +499,8 @@
 
   /* ---------- Payoff diagrams ---------- */
   const PAYOFFS = {
+    regime_core:  [[0,-22],[18,-18],[32,-12],[48,2],[66,14],[84,22],[100,30]],
+    pead_drift:   [[0,-14],[18,-8],[24,6],[42,14],[62,20],[82,24],[100,28]],
     short_put:    [[0,-58],[26,-58],[52,-30],[74,-2],[100,-2]],
     covered_call: [[0,-60],[38,-16],[62,10],[76,18],[100,18]],
     autocall:     [[0,-58],[20,-52],[34,14],[52,16],[70,18],[86,20],[100,22]],
@@ -681,6 +685,7 @@
     applyStatic();
     fillDynamic();
     renderGate(); renderStats(); renderStrategies(); renderEvents();
+    window.renderPortfolio && window.renderPortfolio();
     window.renderHeat && window.renderHeat();
     window.relabelAtlas && window.relabelAtlas();
   }

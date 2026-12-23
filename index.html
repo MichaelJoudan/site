@@ -26,6 +26,7 @@
       <span class="seg-pill" aria-hidden="true"></span>
       <a href="#/base"       data-route="base"       data-i18n="navBase">Base</a>
       <a href="#/strategies" data-route="strategies" data-i18n="navStrategies">Strategies</a>
+      <a href="#/portfolio"  data-route="portfolio"  data-i18n="navPortfolio" title="Simulated data of Jay Xu's Quantitative multistrategy Portfolio">Quant Portfolio</a>
       <a href="#/signals"    data-route="signals"    data-i18n="navSignals">Signals</a>
       <a href="#/atlas"      data-route="atlas"      data-i18n="navAtlas">Atlas</a>
     </nav>
@@ -74,8 +75,9 @@
       <h1 style="margin-top:0.7rem" data-i18n-html="heroTitle">Cross-asset research and<br>strategy documentation.</h1>
       <p class="t-lede" data-fill="tagline">—</p>
       <div class="hero-actions">
-        <a class="btn" href="#/atlas" data-goto="atlas" data-i18n="heroAtlas">Market atlas</a>
+        <a class="btn" href="#/portfolio" data-goto="portfolio" data-i18n="heroPortfolio">Simulated Quant Portfolio</a>
         <a class="btn btn-quiet" href="#/strategies" data-goto="strategies" data-i18n="heroShelf">Strategy library</a>
+        <a class="btn btn-quiet" href="#/atlas" data-goto="atlas" data-i18n="heroAtlas">Market atlas</a>
       </div>
     </div>
     <div class="statbar" id="statbar"></div>
@@ -84,13 +86,18 @@
   <div class="wrap section">
     <div class="section-head">
       <h2 data-i18n="threeTitle">Sections</h2>
-      <p class="t-body" data-i18n="threeSub">Strategy documentation, cross-asset analytics, and market structure by country.</p>
+      <p class="t-body" data-i18n="threeSub">Quantitative multi-strategy portfolio analytics, strategy documentation, cross-asset signals, and market structure by country.</p>
     </div>
-    <div class="grid grid-3">
+    <div class="grid grid-2">
+      <article class="card pad tap reveal" data-goto="portfolio" tabindex="0" role="link">
+        <div class="t-label" data-i18n="c4Label">Quantitative Portfolio</div>
+        <h3 class="t-head" style="margin:0.5rem 0 0.4rem" data-i18n="c4Head">Simulated data of Jay Xu's Quantitative multistrategy Portfolio</h3>
+        <p class="t-body" style="margin:0;font-size:0.9375rem" data-i18n="c4Body">Simulated cumulative returns, calendar-year breakdown, drawdown profile and current holdings across an adaptive macro-core and systematic US equity sleeve.</p>
+      </article>
       <article class="card pad tap reveal" data-goto="strategies" tabindex="0" role="link">
         <div class="t-label" data-i18n="c1Label">Strategies</div>
         <h3 class="t-head" style="margin:0.5rem 0 0.4rem" data-i18n="c1Head">Strategy library</h3>
-        <p class="t-body" style="margin:0;font-size:0.9375rem" data-i18n="c1Body">Derivative and structured-product strategies, each stating its objective, implementation and principal risks.</p>
+        <p class="t-body" style="margin:0;font-size:0.9375rem" data-i18n="c1Body">Quantitative systematic, derivative and structured-product strategies, each stating its objective, implementation and principal risks.</p>
       </article>
       <article class="card pad tap reveal" data-goto="signals" tabindex="0" role="link">
         <div class="t-label" data-i18n="c2Label">Signals</div>
@@ -112,8 +119,8 @@
   <div class="wrap section" style="padding-top:clamp(2rem,6vw,4rem)">
     <div class="section-head">
       <div class="t-label" data-i18n="shelfLabel">Coverage</div>
-      <h2 style="margin-top:0.5rem" data-i18n="shelfTitle">Derivative and structured-product strategies</h2>
-      <p class="t-body" data-i18n="shelfBody">Each entry states its objective, its implementation and its principal risks. Selection reflects mandates worked on directly rather than a survey of the field. Select an entry for detail.</p>
+      <h2 style="margin-top:0.5rem" data-i18n="shelfTitle">Quantitative, derivative and structured-product strategies</h2>
+      <p class="t-body" data-i18n="shelfBody">Each entry states its objective, generalised methodology and principal risks — preserving proprietary signal calibration while detailing implementation architecture. Select an entry for detail.</p>
     </div>
     <div class="grid grid-2" id="stratGrid"></div>
   </div>
@@ -124,6 +131,88 @@
       <h2 class="t-title" style="margin:0.5rem 0 1.4rem" data-i18n="skillTitle">Technical coverage</h2>
       <div class="skillrow" id="skillList"></div>
     </div>
+  </div>
+</section>
+
+<!-- ══════════════════ QUANT PORTFOLIO ══════════════════ -->
+<section class="route" id="route-portfolio">
+  <div class="wrap section" style="padding-top:clamp(2rem,6vw,4rem)">
+    <div class="section-head">
+      <div class="t-label" data-i18n="qpEyebrow">Simulated Quantitative Multi-Strategy Track Record</div>
+      <h2 style="margin-top:0.5rem" data-i18n="qpTitle">Simulated data of Jay Xu's Quantitative multistrategy Portfolio</h2>
+      <p class="t-body" data-i18n="qpLede">A two-sleeve systematic architecture pairing an adaptive macro regime-switching core with a concentrated post-earnings drift US equity sleeve, governed by turnover deadbands and deterministic risk controls. Proprietary signal weights and threshold calibrations are withheld.</p>
+    </div>
+
+    <div class="statbar reveal" id="qpStatbar" style="margin-top:0"></div>
+
+    <div class="card pad reveal" style="margin-top:1.25rem">
+      <div class="qp-card-top">
+        <div>
+          <div class="t-label" data-i18n="qpChartLabel">Performance Curve</div>
+          <h3 class="t-head" style="margin-top:0.25rem" data-i18n="qpChartTitle">Cumulative returns vs. S&amp;P 500 Total Return</h3>
+        </div>
+        <div class="qp-toolbar" id="qpChartBar"></div>
+      </div>
+      <div class="qp-chart-wrap">
+        <svg id="qpChart" class="qp-svg" viewBox="0 0 960 340" role="img" aria-label="Simulated cumulative returns chart compared to S&P 500"></svg>
+        <div class="map-tip" id="qpTip" role="status" aria-live="polite"></div>
+      </div>
+      <div class="qp-legend" id="qpChartLegend"></div>
+    </div>
+
+    <div class="card pad reveal" style="margin-top:1.25rem">
+      <div class="qp-card-top" style="margin-bottom:0.85rem">
+        <div>
+          <div class="t-label" data-i18n="qpYearLabel">Calendar Breakdown</div>
+          <h3 class="t-head" style="margin-top:0.25rem" data-i18n="qpYearTitle">Performance by year (2017 – 2026 YTD)</h3>
+        </div>
+        <span class="t-caption" data-i18n="qpYearNote">*2017 reflects partial year from 1 Sep 2017 inception; net of modeled costs.</span>
+      </div>
+      <div class="qp-tbl-scroll">
+        <table class="qp-table">
+          <thead>
+            <tr>
+              <th data-i18n="qpColYear">Year</th>
+              <th class="num" data-i18n="qpColPort">Portfolio</th>
+              <th class="qp-bar-cell" aria-label="Visual scale"></th>
+              <th class="num" data-i18n="qpColSpy">S&amp;P 500</th>
+              <th class="num" data-i18n="qpColSpread">Active Spread</th>
+              <th class="num" data-i18n="qpColDD">Max DD</th>
+              <th class="num" data-i18n="qpColVol">Ann. Vol</th>
+            </tr>
+          </thead>
+          <tbody id="qpYearBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card pad reveal" style="margin-top:1.25rem">
+      <div class="qp-card-top" style="margin-bottom:0.9rem">
+        <div>
+          <div class="t-label" data-i18n="qpHoldLabel">Current Allocation</div>
+          <h3 class="t-head" style="margin-top:0.25rem" data-i18n="qpHoldTitle">Current portfolio holdings</h3>
+        </div>
+      </div>
+      <div id="qpSleeveBar" class="qp-sleeve-box"></div>
+      <div id="qpHoldFilter" class="qp-hold-bar"></div>
+      <div class="qp-tbl-scroll">
+        <table class="qp-table">
+          <thead>
+            <tr>
+              <th data-i18n="qpColSleeve">Sleeve</th>
+              <th class="num" data-i18n="qpColTicker">Ticker</th>
+              <th data-i18n="qpColSecurity">Security</th>
+              <th class="num" data-i18n="qpColEntry">Entry Date</th>
+              <th class="num" data-i18n="qpColWeight">Weight</th>
+              <th class="num" data-i18n="qpColSince">Since Entry</th>
+            </tr>
+          </thead>
+          <tbody id="qpHoldBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="t-caption atlas-note" style="margin-top:1.2rem;max-width:78ch" data-i18n="qpDisclaimer">Simulated model performance from 1 Sep 2017 through 22 Dec 2026, computed on end-of-day market data net of modeled 10 bps one-way trading costs, paired with ongoing end-of-day mark-to-market tracking. Hypothetical simulated results have inherent limitations and do not represent actual trading or guarantee future performance. Personal quantitative research only; not investment advice.</p>
   </div>
 </section>
 
@@ -227,6 +316,8 @@
 <script src="assets/js/world.js"></script>
 <script src="assets/js/heat.js"></script>
 <script src="assets/js/atlas.js"></script>
+<script src="assets/js/portfolio_data.js"></script>
+<script src="assets/js/portfolio.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
