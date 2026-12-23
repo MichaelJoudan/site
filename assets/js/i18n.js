@@ -25,12 +25,12 @@ window.I18N = {
 
       navBase: "概览",
       navStrategies: "策略",
-      navPortfolio: "模拟组合",
+      navPortfolio: "组合",
       navSignals: "信号",
       navAtlas: "地图",
 
       heroTitle: "跨资产研究<br>与量化策略文档。",
-      heroPortfolio: "量化模拟组合",
+      heroPortfolio: "量化组合",
       heroAtlas: "市场地图",
       heroShelf: "策略库",
 
@@ -43,8 +43,8 @@ window.I18N = {
       threeTitle: "栏目",
       threeSub: "量化多策略组合分析、策略文档、跨资产信号，以及各国市场结构。",
       c4Label: "量化组合",
-      c4Head: "Jay Xu 量化多策略组合模拟数据",
-      c4Body: "展示自适应宏观机制核心与系统化美股卫星组合的模拟累计收益曲线、分年度表现、回撤特征及当前持仓。",
+      c4Head: "Jay Xu 量化多策略组合数据",
+      c4Body: "展示自适应宏观机制核心与系统化美股卫星组合的累计收益曲线、分年度表现、回撤特征及当前持仓。",
       c1Label: "策略",
       c1Head: "策略库",
       c1Body: "涵盖系统化量化策略、衍生品与结构性产品，每一项均载明目标、方法框架与主要风险。",
@@ -61,8 +61,8 @@ window.I18N = {
       skillLabel: "能力范围",
       skillTitle: "技术覆盖",
 
-      qpEyebrow: "量化多策略模拟业绩记录",
-      qpTitle: "Jay Xu 量化多策略组合模拟数据",
+      qpEyebrow: "量化多策略业绩记录",
+      qpTitle: "Jay Xu 量化多策略组合数据",
       qpLede: "双模块系统化组合架构：将自适应宏观机制切换核心与高集中度财报后漂移美股模块结合，并以换手缓冲区和确定性风控规则约束执行。专有信号权重与阈值参数不予公开。",
       qpTotRet: "累计回报",
       qpCagr: "年化回报 (CAGR)",
@@ -80,7 +80,7 @@ window.I18N = {
       qpModeDD: "动态回撤",
       qpScaleLin: "线性",
       qpScaleLog: "对数",
-      qpPortSeries: "量化多策略组合（模拟）",
+      qpPortSeries: "量化多策略组合",
       qpSpySeries: "标普 500 全收益 (SPY)",
       qpPeriodRet: "区间回报",
       qpPeriodMaxDD: "区间最大回撤",
@@ -108,7 +108,7 @@ window.I18N = {
       qpColEntry: "建仓日期",
       qpColWeight: "权重",
       qpColSince: "建仓以来",
-      qpDisclaimer: "自 2017 年 9 月 1 日至 2026 年 12 月 22 日的系统化模拟模型表现，基于收盘行情数据计算并扣除单边 10 个基点模型化交易成本，配合持续收盘盯市跟踪。假设性模拟结果存在固有局限，不代表实际实盘交易，亦不保证未来表现。仅供个人量化研究之用，不构成投资建议。",
+      qpDisclaimer: "自 2017 年 9 月 1 日至 2026 年 12 月 22 日的系统化模型表现，基于收盘行情数据计算并扣除单边 10 个基点模型化交易成本，配合持续收盘盯市跟踪。不保证未来表现。仅供个人量化研究之用，不构成投资建议。",
 
       xaLabel: "跨资产分析",
       xaTitle: "滚动相关性矩阵",
@@ -178,7 +178,7 @@ window.I18N = {
     people: {
       jay: {
         role: "多资产与量化研究 · 新加坡",
-        summary: "量化多策略研究、跨资产分析与衍生品策略文档。涵盖系统化模拟组合追踪、二十六个股票市场、滚动相关性框架，以及系统化阿尔法、波动率与组合构建策略库。",
+        summary: "量化多策略研究、跨资产分析与衍生品策略文档。涵盖系统化组合追踪、二十六个股票市场、滚动相关性框架，以及系统化阿尔法、波动率与组合构建策略库。",
         chips: ["量化策略", "衍生品", "结构性产品", "跨资产宏观"],
         cta: "查看研究"
       },
