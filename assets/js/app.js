@@ -183,7 +183,7 @@
       if (window.META.linkedin) L.push(`<a href="${window.META.linkedin}" rel="me noopener">LinkedIn</a>`);
       if (window.META.github) L.push(`<a href="${window.META.github}" rel="me noopener">GitHub</a>`);
       links.innerHTML = L.join('<span class="t-caption"> · </span>') ||
-        `<span class="t-caption">${t("ui.footLinksEmpty", "Add your links in assets/js/data.js")}</span>`;
+        `<span class="t-caption">${t("ui.footLinksEmpty", " ")}</span>`;
     }
   }
 
