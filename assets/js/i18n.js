@@ -131,7 +131,7 @@ window.I18N = {
       zoomOut: "缩小",
       zoomReset: "重置视图",
 
-      footLinksEmpty: "在 assets/js/data.js 中添加你的链接",
+      footLinksEmpty: " ",
       footSnapshot: "参考数据截至 ",
       footRest: "。个人研究；非投资建议，亦不代表任何雇主的观点。",
 
