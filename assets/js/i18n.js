@@ -71,8 +71,8 @@ window.I18N = {
       qpMaxDD: "最大回撤",
       qpVol: "年化波动率",
       qpCalmar: "卡玛比率",
-      qpPosYrs: "正收益年份",
-      qpAsOf: "数据截至",
+      qpYtd: "年初至今",
+      qpAsOf: "截至",
       qpChartLabel: "收益曲线",
       qpChartTitle: "累计收益对比标普 500 全收益指数",
       qpRangeAll: "全部",
@@ -131,7 +131,7 @@ window.I18N = {
       zoomOut: "缩小",
       zoomReset: "重置视图",
 
-      footLinksEmpty: " ",
+      footLinksEmpty: "在 assets/js/data.js 中添加你的链接",
       footSnapshot: "参考数据截至 ",
       footRest: "。个人研究；非投资建议，亦不代表任何雇主的观点。",
 

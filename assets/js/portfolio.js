@@ -49,6 +49,13 @@
     const host = $("#qpStatbar");
     if (!host) return;
     const m = D.metrics, b = D.benchmark;
+    const latestYr = (D.yearly && D.yearly.length) ? D.yearly[D.yearly.length - 1] : null;
+    const ytdLbl = latestYr
+      ? (window.LANG === "zh" ? `${latestYr.year} 年初至今` : `${latestYr.year} YTD`)
+      : t("ui.qpYtd", "YTD");
+    const ytdVal = latestYr ? fmtPct(latestYr.port_pct, true, 1) : "—";
+    const ytdCls = latestYr ? (latestYr.port_pct >= 0 ? "pos" : "neg") : "";
+    const ytdSub = `${t("ui.qpAsOf", "As of")} ${fmtDateShort(D.as_of)}`;
     const rows = [
       [t("ui.qpTotRet", "Cumulative return"), fmtPct(m.total_return_pct, true, 1),
        `S&P 500: ${fmtPct(b.total_return_pct, true, 1)}`, "pos"],
@@ -60,8 +67,7 @@
        `S&P 500: ${fmtPct(b.max_dd_pct, false, 2)}`, "neg"],
       [t("ui.qpVol", "Annualised vol"), fmtPct(m.ann_vol_pct, false, 2),
        `${t("ui.qpCalmar", "Calmar")} ${m.calmar.toFixed(2)}`, ""],
-      [t("ui.qpPosYrs", "Positive years"), `${D.positive_years} / ${D.total_years}`,
-       `${t("ui.qpAsOf", "Data to")} ${D.as_of}`, ""]
+      [ytdLbl, ytdVal, ytdSub, ytdCls]
     ];
     host.innerHTML = rows.map(([lbl, val, sub, cls]) =>
       `<div>
