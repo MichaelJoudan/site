@@ -1,9 +1,9 @@
 /* GENERATED FILE — do not edit by hand.
    Written by tools/fetch_market.py via .github/workflows/update-market.yml.
    Any edit here is overwritten on the next run. Curated fallbacks live in data.js.
-   Generated 2026-12-24T02:43Z. */
+   Generated 2026-12-25T02:47Z. */
 window.MARKET = {
- "generated": "2026-12-24T02:43Z",
+ "generated": "2026-12-25T02:47Z",
  "heat": {
   "window": "60-day rolling, daily returns",
   "assets": [
@@ -238,24 +238,24 @@ window.MARKET = {
  },
  "ytd": {
   "USA": {
-   "v": 7.8,
-   "asof": "2026-12-23",
+   "v": 8.6,
+   "asof": "2026-12-24",
    "src": "yahoo:^GSPC"
   },
   "CHN": {
-   "v": -15.9,
-   "asof": "2026-12-24",
+   "v": -15.8,
+   "asof": "2026-12-25",
    "src": "yahoo:510300.SS"
   },
   "JPN": {
-   "v": 15.1,
-   "asof": "2026-12-24",
+   "v": 15.2,
+   "asof": "2026-12-25",
    "src": "yahoo:1306.T",
    "proxy": "TOPIX tracker"
   },
   "IND": {
-   "v": -2.3,
-   "asof": "2026-12-23",
+   "v": -3.2,
+   "asof": "2026-12-24",
    "src": "yahoo:^NSEI"
   },
   "DEU": {
@@ -264,13 +264,13 @@ window.MARKET = {
    "src": "yahoo:^GDAXI"
   },
   "GBR": {
-   "v": 9.8,
-   "asof": "2026-12-23",
+   "v": 10.1,
+   "asof": "2026-12-24",
    "src": "yahoo:^FTSE"
   },
   "FRA": {
-   "v": 2.5,
-   "asof": "2026-12-23",
+   "v": 2.9,
+   "asof": "2026-12-24",
    "src": "yahoo:^FCHI"
   },
   "ITA": {
@@ -279,8 +279,8 @@ window.MARKET = {
    "src": "yahoo:FTSEMIB.MI"
   },
   "CAN": {
-   "v": 11.2,
-   "asof": "2026-12-23",
+   "v": 11.8,
+   "asof": "2026-12-24",
    "src": "yahoo:^GSPTSE"
   },
   "BRA": {
@@ -289,7 +289,7 @@ window.MARKET = {
    "src": "yahoo:^BVSP"
   },
   "KOR": {
-   "v": 24.8,
+   "v": 24.5,
    "asof": "2026-12-24",
    "src": "yahoo:^KS11"
   },
@@ -299,13 +299,13 @@ window.MARKET = {
    "src": "yahoo:^AXJO"
   },
   "ESP": {
-   "v": 12.5,
-   "asof": "2026-12-23",
+   "v": 12.9,
+   "asof": "2026-12-24",
    "src": "yahoo:^IBEX"
   },
   "MEX": {
-   "v": 10.0,
-   "asof": "2026-12-23",
+   "v": 10.1,
+   "asof": "2026-12-24",
    "src": "yahoo:^MXX"
   },
   "IDN": {
@@ -314,8 +314,8 @@ window.MARKET = {
    "src": "yahoo:^JKSE"
   },
   "NLD": {
-   "v": 19.1,
-   "asof": "2026-12-23",
+   "v": 19.6,
+   "asof": "2026-12-24",
    "src": "yahoo:^AEX"
   },
   "CHE": {
@@ -324,22 +324,22 @@ window.MARKET = {
    "src": "yahoo:^SSMI"
   },
   "TWN": {
-   "v": 30.7,
+   "v": 31.3,
    "asof": "2026-12-24",
    "src": "yahoo:^TWII"
   },
   "TUR": {
-   "v": -2.8,
-   "asof": "2026-12-23",
+   "v": -1.5,
+   "asof": "2026-12-24",
    "src": "yahoo:XU100.IS"
   },
   "SGP": {
-   "v": 3.5,
+   "v": 3.9,
    "asof": "2026-12-24",
    "src": "yahoo:^STI"
   },
   "HKG": {
-   "v": -11.9,
+   "v": -11.4,
    "asof": "2026-12-24",
    "src": "yahoo:^HSI"
   },
@@ -349,13 +349,13 @@ window.MARKET = {
    "src": "yahoo:^OMX"
   },
   "ZAF": {
-   "v": -5.0,
-   "asof": "2026-12-23",
+   "v": -4.2,
+   "asof": "2026-12-24",
    "src": "yahoo:^J200.JO"
   },
   "ARE": {
-   "v": 19.5,
-   "asof": "2026-12-22",
+   "v": 20.9,
+   "asof": "2026-12-24",
    "src": "yahoo:UAE",
    "proxy": "MSCI UAE ETF proxy"
   }
