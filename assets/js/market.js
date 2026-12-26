@@ -1,9 +1,9 @@
 /* GENERATED FILE — do not edit by hand.
    Written by tools/fetch_market.py via .github/workflows/update-market.yml.
    Any edit here is overwritten on the next run. Curated fallbacks live in data.js.
-   Generated 2026-12-25T02:47Z. */
+   Generated 2026-12-26T02:24Z. */
 window.MARKET = {
- "generated": "2026-12-25T02:47Z",
+ "generated": "2026-12-26T02:24Z",
  "heat": {
   "window": "60-day rolling, daily returns",
   "assets": [
@@ -243,12 +243,12 @@ window.MARKET = {
    "src": "yahoo:^GSPC"
   },
   "CHN": {
-   "v": -15.8,
-   "asof": "2026-12-25",
+   "v": -15.7,
+   "asof": "2026-12-24",
    "src": "yahoo:510300.SS"
   },
   "JPN": {
-   "v": 15.2,
+   "v": 14.9,
    "asof": "2026-12-25",
    "src": "yahoo:1306.T",
    "proxy": "TOPIX tracker"
