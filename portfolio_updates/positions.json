@@ -1,9 +1,13 @@
 {
-  "_instructions": "Edit holdings, entry dates, weights, since-entry returns, or regime labels below, then commit to main. GitHub Actions automatically sums core/equity sleeve weights and updates jayandanna.com.",
-  "as_of": "2026-12-22",
+  "_instructions": "Edit holdings, entry dates, weights, since-entry returns, or regime labels below, then commit to main. GitHub Actions automatically sums core, equity, and btc sleeve weights and updates jayandanna.com.",
+  "as_of": "2026-12-31",
   "regime": {
     "label_en": "Elevated Stress · Defensive Hedged Core",
     "label_zh": "压力偏高 · 防御型对冲核心"
+  },
+  "btc_regime": {
+    "label_en": "Defensive Cash · Short-Term Treasuries",
+    "label_zh": "防御现金 · 短期美债"
   },
   "holdings": [
     {
@@ -11,168 +15,176 @@
       "symbol": "HELO",
       "name": "JPMorgan Hedged Equity Laddered Overlay ETF",
       "entry": "2026-12-02",
-      "weight_pct": 48.69,
-      "ret_entry_pct": -1.23
+      "weight_pct": 40.32,
+      "ret_entry_pct": -2.03
     },
     {
       "sleeve": "equity",
       "symbol": "FRO",
       "name": "Frontline plc",
       "entry": "2026-11-02",
-      "weight_pct": 2.82,
-      "ret_entry_pct": -7.05
+      "weight_pct": 2.56,
+      "ret_entry_pct": 1.1
     },
     {
       "sleeve": "equity",
       "symbol": "VLO",
       "name": "Valero Energy Corp.",
       "entry": "2026-08-03",
-      "weight_pct": 2.78,
-      "ret_entry_pct": 17.3
-    },
-    {
-      "sleeve": "equity",
-      "symbol": "REGN",
-      "name": "Regeneron Pharmaceuticals Inc.",
-      "entry": "2026-12-01",
-      "weight_pct": 2.75,
-      "ret_entry_pct": 6.46
-    },
-    {
-      "sleeve": "equity",
-      "symbol": "ONC",
-      "name": "BeOne Medicines Ltd.",
-      "entry": "2026-11-02",
-      "weight_pct": 2.7,
-      "ret_entry_pct": 21.32
-    },
-    {
-      "sleeve": "equity",
-      "symbol": "UDR",
-      "name": "UDR Inc.",
-      "entry": "2026-12-01",
-      "weight_pct": 2.68,
-      "ret_entry_pct": 3.75
-    },
-    {
-      "sleeve": "equity",
-      "symbol": "FWONK",
-      "name": "Liberty Media Corp. (Formula One)",
-      "entry": "2026-08-03",
-      "weight_pct": 2.66,
-      "ret_entry_pct": 13.25
-    },
-    {
-      "sleeve": "equity",
-      "symbol": "PSX",
-      "name": "Phillips 66",
-      "entry": "2026-05-01",
-      "weight_pct": 2.64,
-      "ret_entry_pct": 42.78
-    },
-    {
-      "sleeve": "equity",
-      "symbol": "U",
-      "name": "Unity Software Inc.",
-      "entry": "2026-09-01",
-      "weight_pct": 2.59,
-      "ret_entry_pct": 22.33
-    },
-    {
-      "sleeve": "equity",
-      "symbol": "DLTR",
-      "name": "Dollar Tree Inc.",
-      "entry": "2026-12-01",
-      "weight_pct": 2.58,
-      "ret_entry_pct": -0.2
+      "weight_pct": 2.4,
+      "ret_entry_pct": 21.42
     },
     {
       "sleeve": "equity",
       "symbol": "FROG",
       "name": "JFrog Ltd.",
       "entry": "2026-09-01",
-      "weight_pct": 2.56,
-      "ret_entry_pct": 15.7
+      "weight_pct": 2.3,
+      "ret_entry_pct": 24.62
     },
     {
       "sleeve": "equity",
-      "symbol": "DINO",
-      "name": "HF Sinclair Corp.",
-      "entry": "2026-06-01",
-      "weight_pct": 2.56,
-      "ret_entry_pct": 27.97
+      "symbol": "ONC",
+      "name": "BeOne Medicines Ltd.",
+      "entry": "2026-11-02",
+      "weight_pct": 2.29,
+      "ret_entry_pct": 23.64
+    },
+    {
+      "sleeve": "equity",
+      "symbol": "REGN",
+      "name": "Regeneron Pharmaceuticals Inc.",
+      "entry": "2026-12-01",
+      "weight_pct": 2.28,
+      "ret_entry_pct": 5.89
+    },
+    {
+      "sleeve": "equity",
+      "symbol": "PSX",
+      "name": "Phillips 66",
+      "entry": "2026-05-01",
+      "weight_pct": 2.28,
+      "ret_entry_pct": 47.87
+    },
+    {
+      "sleeve": "equity",
+      "symbol": "FWONK",
+      "name": "Liberty Media Corp. (Formula One)",
+      "entry": "2026-08-03",
+      "weight_pct": 2.26,
+      "ret_entry_pct": 14.85
+    },
+    {
+      "sleeve": "equity",
+      "symbol": "UDR",
+      "name": "UDR Inc.",
+      "entry": "2026-12-01",
+      "weight_pct": 2.23,
+      "ret_entry_pct": 3.39
+    },
+    {
+      "sleeve": "equity",
+      "symbol": "U",
+      "name": "Unity Software Inc.",
+      "entry": "2026-09-01",
+      "weight_pct": 2.22,
+      "ret_entry_pct": 25.3
     },
     {
       "sleeve": "equity",
       "symbol": "MPC",
       "name": "Marathon Petroleum Corp.",
       "entry": "2026-07-01",
-      "weight_pct": 2.55,
-      "ret_entry_pct": 44.43
+      "weight_pct": 2.2,
+      "ret_entry_pct": 49.11
     },
     {
       "sleeve": "equity",
-      "symbol": "H",
-      "name": "Hyatt Hotels Corp.",
-      "entry": "2026-11-02",
-      "weight_pct": 2.51,
-      "ret_entry_pct": 0.33
+      "symbol": "DINO",
+      "name": "HF Sinclair Corp.",
+      "entry": "2026-06-01",
+      "weight_pct": 2.17,
+      "ret_entry_pct": 29.9
     },
     {
       "sleeve": "equity",
-      "symbol": "HAS",
-      "name": "Hasbro Inc.",
+      "symbol": "DLTR",
+      "name": "Dollar Tree Inc.",
       "entry": "2026-12-01",
-      "weight_pct": 2.48,
-      "ret_entry_pct": -4.02
-    },
-    {
-      "sleeve": "equity",
-      "symbol": "ASND",
-      "name": "Ascendis Pharma A/S",
-      "entry": "2026-12-01",
-      "weight_pct": 2.47,
-      "ret_entry_pct": -4.45
-    },
-    {
-      "sleeve": "equity",
-      "symbol": "TGTX",
-      "name": "TG Therapeutics Inc.",
-      "entry": "2026-12-01",
-      "weight_pct": 2.47,
-      "ret_entry_pct": -4.51
+      "weight_pct": 2.16,
+      "ret_entry_pct": 0.09
     },
     {
       "sleeve": "equity",
       "symbol": "TRV",
       "name": "The Travelers Companies Inc.",
       "entry": "2026-08-03",
-      "weight_pct": 2.46,
-      "ret_entry_pct": 3.17
+      "weight_pct": 2.05,
+      "ret_entry_pct": 3.0
+    },
+    {
+      "sleeve": "equity",
+      "symbol": "H",
+      "name": "Hyatt Hotels Corp.",
+      "entry": "2026-11-02",
+      "weight_pct": 2.05,
+      "ret_entry_pct": -1.84
     },
     {
       "sleeve": "equity",
       "symbol": "EG",
       "name": "Everest Group Ltd.",
       "entry": "2026-12-01",
-      "weight_pct": 2.37,
-      "ret_entry_pct": -8.03
+      "weight_pct": 2.04,
+      "ret_entry_pct": -5.58
+    },
+    {
+      "sleeve": "equity",
+      "symbol": "TGTX",
+      "name": "TG Therapeutics Inc.",
+      "entry": "2026-12-01",
+      "weight_pct": 2.03,
+      "ret_entry_pct": -5.63
+    },
+    {
+      "sleeve": "equity",
+      "symbol": "HAS",
+      "name": "Hasbro Inc.",
+      "entry": "2026-12-01",
+      "weight_pct": 2.03,
+      "ret_entry_pct": -5.78
+    },
+    {
+      "sleeve": "equity",
+      "symbol": "ASND",
+      "name": "Ascendis Pharma A/S",
+      "entry": "2026-12-01",
+      "weight_pct": 1.99,
+      "ret_entry_pct": -7.48
     },
     {
       "sleeve": "equity",
       "symbol": "SWK",
       "name": "Stanley Black & Decker Inc.",
       "entry": "2026-12-01",
-      "weight_pct": 2.37,
-      "ret_entry_pct": -8.17
+      "weight_pct": 1.91,
+      "ret_entry_pct": -11.34
     },
     {
       "sleeve": "equity",
       "symbol": "EL",
       "name": "The Estée Lauder Companies Inc.",
       "entry": "2026-11-02",
-      "weight_pct": 2.32,
-      "ret_entry_pct": -4.94
+      "weight_pct": 1.89,
+      "ret_entry_pct": -7.44
+    },
+    {
+      "sleeve": "btc",
+      "symbol": "SHV",
+      "name": "iShares Short Treasury Bond ETF (Bitcoin Sleeve Cash)",
+      "entry": "2026-10-23",
+      "weight_pct": 16.34,
+      "ret_entry_pct": 0.44
     }
   ]
 }

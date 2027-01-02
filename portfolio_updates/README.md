@@ -1,21 +1,18 @@
 # Portfolio Updates (`portfolio_updates/`)
 
-Drop your updated Excel NAV file here or edit `positions.json` right in GitHub.
-GitHub Actions (`Update quant portfolio`) automatically rebuilds `assets/js/portfolio_data.js`
-and redeploys `jayandanna.com` within ~1 minute.
+This folder stores the public input files used by `tools/update_portfolio.py` and GitHub Actions to keep the **Quant Portfolio** tab on `jayandanna.com` up to date.
 
-## 1. Updating the Returns Plot & Performance Stats (Excel Upload)
-- Upload an Excel workbook named **`nav_returns.xlsx`** (or any `.xlsx` file) into this folder:
-  - Click **Add file → Upload files** → drag & drop `nav_returns.xlsx` → **Commit changes** to `main`.
-- **Expected columns** (on sheet `NAV` or the first sheet):
-  - `Date` (`YYYY-MM-DD` or standard Excel date)
-  - `Portfolio_NAV` (NAV level starting at 100, e.g. `374.63`, `381.20` — daily returns column also auto-detected)
-  - `SPY_NAV` *(optional)* — if omitted or left blank on new dates, GitHub Actions automatically fetches `SPY` adjusted closes and chain-links them.
-- You can upload **either** the full 2017–latest history **or** a small Excel containing only new recent dates (it merges automatically onto `nav_returns.csv`).
+## Files
 
-## 2. Manually Updating Rebalanced Positions (`positions.json`)
-- Open **`positions.json`** → click the pencil (**Edit this file**) icon.
-- Update `"as_of"`, `"regime"` (`label_en` / `label_zh`), or any row inside `"holdings"`:
-  - `"sleeve"`: `"core"` (Macro Core) or `"equity"` (Equity Satellite)
-  - `"symbol"`, `"name"`, `"entry"` (`YYYY-MM-DD`), `"weight_pct"`, `"ret_entry_pct"`
-- Click **Commit changes…** to `main`. Core and Equity sleeve totals are summed automatically.
+- **`positions.json`** — Current look-through holdings, entry dates, aggregate weights (summing to `100.00%`), since-entry returns, and active status labels (`regime` for the macro core and optional `btc_regime` for the Bitcoin sleeve).
+  - Valid `"sleeve"` values:
+    - `"core"` — Adaptive macro core ETF holding(s)
+    - `"equity"` — Systematic US equity satellite holdings
+    - `"btc"` — Systematic Bitcoin sleeve holding(s) (spot Bitcoin ETF when invested, or short-term Treasury ETF when in defensive cash)
+- **`nav_returns.xlsx` or `nav_returns.csv`** *(optional)* — End-of-day portfolio NAV and S&P 500 Total Return (`SPY_NAV`) time series. If omitted, `tools/update_portfolio.py` performs a positions-only update that preserves the existing historical return series, KPIs, and yearly breakdown in `assets/js/portfolio_data.js`.
+
+## Updating the Site
+
+1. Update `positions.json` (and optionally `nav_returns.xlsx` or `nav_returns.csv`) and commit to `main`.
+2. GitHub Actions runs `python3 tools/update_portfolio.py`, which validates strict JSON formatting, aggregates `"core"`, `"equity"`, and `"btc"` sleeve weights, and regenerates `assets/js/portfolio_data.js` automatically.
+3. Only public ticker symbols, aggregate weights, and historical return series are stored here — zero proprietary alpha formulas or signal calibrations.

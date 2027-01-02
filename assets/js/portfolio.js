@@ -13,7 +13,7 @@
     range: "all",     // all | 5y | 3y | 1y | ytd
     scale: "linear",  // linear | log
     mode: "growth",   // growth | dd
-    filter: "all"     // all | core | equity
+    filter: "all"     // all | core | equity | btc
   };
 
   function fmtPct(v, signed = true, digits = 2) {
@@ -50,8 +50,11 @@
     if (!host) return;
     const m = D.metrics, b = D.benchmark;
     const latestYr = (D.yearly && D.yearly.length) ? D.yearly[D.yearly.length - 1] : null;
+    const isPartialYr = latestYr && String(latestYr.label || "").includes("YTD");
     const ytdLbl = latestYr
-      ? (window.LANG === "zh" ? `${latestYr.year} 年初至今` : `${latestYr.year} YTD`)
+      ? (window.LANG === "zh"
+        ? (isPartialYr ? `${latestYr.year} 年初至今` : `${latestYr.year} 全年`)
+        : (isPartialYr ? `${latestYr.year} YTD` : `${latestYr.year} Return`))
       : t("ui.qpYtd", "YTD");
     const ytdVal = latestYr ? fmtPct(latestYr.port_pct, true, 1) : "—";
     const ytdCls = latestYr ? (latestYr.port_pct >= 0 ? "pos" : "neg") : "";
@@ -336,8 +339,8 @@
     if (disc && D.as_of) {
       const asOfFmt = fmtDateShort(D.as_of);
       disc.textContent = window.LANG === "zh"
-        ? `自 ${fmtDateShort(D.inception || "2017-09-01")} 至 ${asOfFmt} 的系统化模型表现，基于收盘行情数据计算并扣除单边 10 个基点模型化交易成本，配合持续收盘盯市跟踪。不保证未来表现。仅供个人量化研究之用，不构成投资建议。`
-        : `Model performance from ${fmtDateShort(D.inception || "2017-09-01")} through ${asOfFmt}, computed on end-of-day market data net of modeled 10 bps one-way trading costs, paired with ongoing end-of-day mark-to-market tracking. Does not guarantee future performance. Personal quantitative research only; not investment advice.`;
+        ? `自 ${fmtDateShort(D.inception || "2017-09-01")} 至 ${asOfFmt} 的系统化模型表现，基于收盘行情数据计算并扣除模型化交易成本及现货 ETF 费用，配合持续收盘盯市跟踪。不保证未来表现。仅供个人量化研究之用，不构成投资建议。`
+        : `Model performance from ${fmtDateShort(D.inception || "2017-09-01")} through ${asOfFmt}, computed on end-of-day market data net of modeled transaction costs and spot ETF expenses, paired with ongoing end-of-day mark-to-market tracking. Does not guarantee future performance. Personal quantitative research only; not investment advice.`;
     }
     body.innerHTML = D.yearly.slice().reverse().map((y) => {
       const bw = Math.min(100, (Math.abs(y.port_pct) / maxAbs) * 100);
@@ -366,34 +369,50 @@
     const body = $("#qpHoldBody");
     if (!body) return;
 
-    const corePct = D.sleeves.core_pct;
-    const eqPct = D.sleeves.equity_pct;
-    const regLbl = window.LANG === "zh" ? D.regime.label_zh : D.regime.label_en;
+    const corePct = Number((D.sleeves && D.sleeves.core_pct) || 0);
+    const eqPct = Number((D.sleeves && D.sleeves.equity_pct) || 0);
+    const btcPct = Number((D.sleeves && D.sleeves.btc_pct) || 0);
+    const coreCnt = D.holdings.filter((h) => h.sleeve === "core").length;
+    const eqCnt = D.holdings.filter((h) => h.sleeve === "equity").length;
+    const btcCnt = D.holdings.filter((h) => h.sleeve === "btc").length;
+    const hasBtc = btcPct > 0 || btcCnt > 0;
+    if (state.filter === "btc" && !hasBtc) state.filter = "all";
+
+    const regLbl = D.regime ? (window.LANG === "zh" ? D.regime.label_zh : D.regime.label_en) : "";
+    const btcRegLbl = D.btc_regime
+      ? (window.LANG === "zh" ? D.btc_regime.label_zh : D.btc_regime.label_en)
+      : "";
 
     if (bar) {
       bar.innerHTML = `
         <div class="qp-sleeve-head">
-          <div>
+          <div class="qp-sleeve-chips">
             <span class="chip chip-accent">${t("ui.qpSleeveCore", "Macro Core")} <strong class="num">${corePct.toFixed(1)}%</strong></span>
-            <span class="chip" style="margin-left:0.35rem">${t("ui.qpSleeveEq", "Equity Satellite")} <strong class="num">${eqPct.toFixed(1)}%</strong></span>
+            <span class="chip">${t("ui.qpSleeveEq", "Equity Satellite")} <strong class="num">${eqPct.toFixed(1)}%</strong></span>
+            ${hasBtc ? `<span class="chip chip-btc">${t("ui.qpSleeveBtc", "Bitcoin")} <strong class="num">${btcPct.toFixed(1)}%</strong></span>` : ""}
           </div>
-          <span class="chip">${t("ui.qpRegimeLbl", "Active State")}: <strong>${regLbl}</strong></span>
+          <div class="qp-regime-chips">
+            ${regLbl ? `<span class="chip">${t("ui.qpRegimeLbl", "Active State")}: <strong>${regLbl}</strong></span>` : ""}
+            ${btcRegLbl ? `<span class="chip chip-btc">${t("ui.qpBtcRegimeLbl", "Bitcoin State")}: <strong>${btcRegLbl}</strong></span>` : ""}
+          </div>
         </div>
         <div class="qp-split-track" aria-label="Sleeve allocation split">
           <span class="is-core" style="width:${corePct.toFixed(2)}%"></span>
           <span class="is-eq" style="width:${eqPct.toFixed(2)}%"></span>
+          ${hasBtc ? `<span class="is-btc" style="width:${btcPct.toFixed(2)}%"></span>` : ""}
         </div>
       `;
     }
 
-    const coreCnt = D.holdings.filter((h) => h.sleeve === "core").length;
-    const eqCnt = D.holdings.filter((h) => h.sleeve === "equity").length;
     if (filtHost) {
       const fOpts = [
         ["all", `${t("ui.qpFiltAll", "All")} (${D.holdings.length})`],
         ["core", `${t("ui.qpSleeveCore", "Macro Core")} (${coreCnt})`],
         ["equity", `${t("ui.qpSleeveEq", "Equity Satellite")} (${eqCnt})`]
       ];
+      if (hasBtc) {
+        fOpts.push(["btc", `${t("ui.qpFiltBtc", "Bitcoin")} (${btcCnt})`]);
+      }
       filtHost.innerHTML = `<div class="metric-seg" role="group" aria-label="Filter holdings">
         ${fOpts.map(([k, l]) =>
           `<button type="button" data-qp-filt="${k}" aria-pressed="${state.filter === k}">${l}</button>`
@@ -405,10 +424,14 @@
     const visible = D.holdings.filter((h) => state.filter === "all" || h.sleeve === state.filter);
     body.innerHTML = visible.map((h) => {
       const isCore = h.sleeve === "core";
-      const slvTxt = isCore ? t("ui.qpSleeveCore", "Macro Core") : t("ui.qpSleeveEq", "Equity Satellite");
+      const isBtc = h.sleeve === "btc";
+      const slvTxt = isCore
+        ? t("ui.qpSleeveCore", "Macro Core")
+        : (isBtc ? t("ui.qpSleeveBtc", "Bitcoin") : t("ui.qpSleeveEq", "Equity Satellite"));
+      const chipCls = isCore ? "chip-accent" : (isBtc ? "chip-btc" : "");
       const retCls = h.ret_entry_pct >= 0 ? "pos" : "neg";
       return `<tr>
-        <td><span class="chip ${isCore ? "chip-accent" : ""}">${slvTxt}</span></td>
+        <td><span class="chip ${chipCls}">${slvTxt}</span></td>
         <td class="num"><strong>${h.symbol}</strong></td>
         <td>${h.name}</td>
         <td class="num t-caption">${h.entry}</td>

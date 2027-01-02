@@ -230,6 +230,7 @@ body.has-photo .chrome { background: rgba(255,255,255,0.90); }
    material, and it was the one element that would not clear AA over a
    busy frame of the photograph. */
 body.has-photo .chip { background: #fff; }
+body.has-photo .chip-btc { background: #fff7eb; }
 body.has-photo .door.is-quiet { background: rgba(255,255,255,0.84); }
 body.has-photo .door.is-quiet:hover { background: rgba(255,255,255,0.92); }
 body.has-photo footer.foot { border-top: 0; }
@@ -390,6 +391,11 @@ body.has-photo footer.foot { border-top: 0; }
   box-shadow: inset 0 0 0 1px var(--hairline-soft);
 }
 .chip-accent { color: var(--accent); background: color-mix(in oklab, var(--accent) 10%, white); }
+.chip-btc {
+  color: #9a5204;
+  background: color-mix(in oklab, #e68a00 13%, white);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #e68a00 28%, transparent);
+}
 
 .btn {
   display: inline-flex; align-items: center; gap: 0.45rem;
@@ -842,7 +848,11 @@ footer.foot[hidden] { display: none !important; }
 .qp-sleeve-box { margin-bottom: 1rem; }
 .qp-sleeve-head {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 0.5rem; margin-bottom: 0.55rem;
+  gap: 0.5rem 0.75rem; margin-bottom: 0.55rem;
+}
+.qp-sleeve-chips,
+.qp-regime-chips {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem;
 }
 .qp-split-track {
   display: flex; height: 9px; border-radius: 999px; overflow: hidden; gap: 2px;
@@ -850,6 +860,7 @@ footer.foot[hidden] { display: none !important; }
 }
 .qp-split-track .is-core { background: linear-gradient(90deg, var(--accent), #3683ff); }
 .qp-split-track .is-eq   { background: linear-gradient(90deg, var(--accent-2), #9378ff); }
+.qp-split-track .is-btc  { background: linear-gradient(90deg, #d97706, #f59e0b); }
 
 .qp-hold-bar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem;

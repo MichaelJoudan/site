@@ -653,13 +653,21 @@ def load_positions(updates_dir: Path) -> dict[str, Any]:
     cleaned_holdings = []
     core_sum = 0.0
     eq_sum = 0.0
+    btc_sum = 0.0
     for h in holdings:
-        slv = str(h.get("sleeve", "equity")).strip().lower()
-        slv = "core" if slv in {"core", "macro", "macro_core", "macro core"} else "equity"
+        raw_slv = str(h.get("sleeve", "equity")).strip().lower()
+        if raw_slv in {"core", "macro", "macro_core", "macro core"}:
+            slv = "core"
+        elif raw_slv in {"btc", "bitcoin", "crypto", "digital", "btc_sleeve", "bitcoin_sleeve"}:
+            slv = "btc"
+        else:
+            slv = "equity"
         w = round(float(h.get("weight_pct", 0.0)), 2)
         ret = round(float(h.get("ret_entry_pct", 0.0)), 2)
         if slv == "core":
             core_sum += w
+        elif slv == "btc":
+            btc_sum += w
         else:
             eq_sum += w
         cleaned_holdings.append(
@@ -675,31 +683,43 @@ def load_positions(updates_dir: Path) -> dict[str, Any]:
 
     core_pct = round(core_sum, 2)
     eq_pct = round(eq_sum, 2)
-    if abs((core_pct + eq_pct) - 100.0) <= 0.15 and eq_pct > 0:
-        eq_pct = round(100.0 - core_pct, 2)
+    btc_pct = round(btc_sum, 2)
+    if abs((core_pct + eq_pct + btc_pct) - 100.0) <= 0.15 and eq_pct > 0:
+        eq_pct = round(100.0 - core_pct - btc_pct, 2)
+
+    sleeves_obj: dict[str, float] = {"core_pct": core_pct, "equity_pct": eq_pct}
+    if btc_pct > 0.0 or any(h["sleeve"] == "btc" for h in cleaned_holdings) or raw.get("btc_regime"):
+        sleeves_obj["btc_pct"] = btc_pct
 
     regime = raw.get("regime") or {
         "label_en": "Elevated Stress · Defensive Hedged Core",
         "label_zh": "压力偏高 · 防御型对冲核心",
     }
-    return {
+    out: dict[str, Any] = {
         "as_of": str(raw.get("as_of", "")).strip(),
-        "sleeves": {"core_pct": core_pct, "equity_pct": eq_pct},
+        "sleeves": sleeves_obj,
         "regime": {
             "label_en": str(regime.get("label_en", "")).strip(),
             "label_zh": str(regime.get("label_zh", "")).strip(),
         },
         "holdings": cleaned_holdings,
     }
+    btc_regime = raw.get("btc_regime")
+    if isinstance(btc_regime, dict) and (btc_regime.get("label_en") or btc_regime.get("label_zh")):
+        out["btc_regime"] = {
+            "label_en": str(btc_regime.get("label_en", "")).strip(),
+            "label_zh": str(btc_regime.get("label_zh", "")).strip(),
+        }
+    return out
 
 
 def write_portfolio_js(out_path: Path, payload: dict[str, Any]) -> None:
-    # Readable pretty JSON with compact single-line series rows
+    # Readable pretty JSON with compact single-line series rows (strict RFC 8259 allow_nan=False)
     series = payload["series"]
     clone = dict(payload)
     clone["series"] = "__SERIES_PLACEHOLDER__"
-    body = json.dumps(clone, indent=2, ensure_ascii=False)
-    series_compact = json.dumps(series, separators=(",", ":"), ensure_ascii=False)
+    body = json.dumps(clone, indent=2, ensure_ascii=False, allow_nan=False)
+    series_compact = json.dumps(series, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
     body = body.replace('"__SERIES_PLACEHOLDER__"', series_compact)
 
     start_yr = payload["inception"][:4]
@@ -748,6 +768,12 @@ def main() -> int:
         or (args.updates_dir / "nav_returns.csv").exists()
     )
 
+    def _format_sleeves_summary(sleeves: dict[str, float]) -> str:
+        base = f"Core {sleeves['core_pct']:.2f}% / Equity {sleeves['equity_pct']:.2f}%"
+        if sleeves.get("btc_pct", 0.0) > 0.0 or "btc_pct" in sleeves:
+            base += f" / Bitcoin {sleeves.get('btc_pct', 0.0):.2f}%"
+        return base
+
     if not has_nav_source:
         existing = read_existing_portfolio_js(args.out)
         if existing is None:
@@ -759,11 +785,14 @@ def main() -> int:
             payload["as_of"] = max(str(existing.get("as_of", "")), pos["as_of"])
         payload["sleeves"] = pos["sleeves"]
         payload["regime"] = pos["regime"]
+        if "btc_regime" in pos:
+            payload["btc_regime"] = pos["btc_regime"]
+        elif pos["sleeves"].get("btc_pct", 0.0) <= 0.0:
+            payload.pop("btc_regime", None)
         payload["holdings"] = pos["holdings"]
         print(
             f"Positions-only update (no NAV spreadsheet in {args.updates_dir.name}/): "
-            f"{len(pos['holdings'])} rows (Core {pos['sleeves']['core_pct']:.2f}% / "
-            f"Equity {pos['sleeves']['equity_pct']:.2f}%) | as_of={payload['as_of']}"
+            f"{len(pos['holdings'])} rows ({_format_sleeves_summary(pos['sleeves'])}) | as_of={payload['as_of']}"
         )
         if not args.check:
             write_portfolio_js(args.out, payload)
@@ -790,17 +819,23 @@ def main() -> int:
         "total_years": len(yearly),
         "sleeves": pos["sleeves"],
         "regime": pos["regime"],
-        "metrics": metrics,
-        "benchmark": bench,
-        "yearly": yearly,
-        "series": series,
-        "holdings": pos["holdings"],
     }
+    if "btc_regime" in pos:
+        payload["btc_regime"] = pos["btc_regime"]
+    payload.update(
+        {
+            "metrics": metrics,
+            "benchmark": bench,
+            "yearly": yearly,
+            "series": series,
+            "holdings": pos["holdings"],
+        }
+    )
 
     print(f"Source NAV : {src_desc} ({len(dates)} rows: {dates[0]} -> {dates[-1]})")
     print(f"Portfolio  : Return {metrics['total_return_pct']:+.2f}% | CAGR {metrics['cagr_pct']:.2f}% | Sharpe {metrics['sharpe']:.2f} | MaxDD {metrics['max_dd_pct']:.2f}%")
     print(f"S&P 500    : Return {bench['total_return_pct']:+.2f}% | CAGR {bench['cagr_pct']:.2f}% | Sharpe {bench['sharpe']:.2f} | MaxDD {bench['max_dd_pct']:.2f}%")
-    print(f"Holdings   : {len(pos['holdings'])} rows (Core {pos['sleeves']['core_pct']:.2f}% / Equity {pos['sleeves']['equity_pct']:.2f}%) | as_of={as_of}")
+    print(f"Holdings   : {len(pos['holdings'])} rows ({_format_sleeves_summary(pos['sleeves'])}) | as_of={as_of}")
 
     if args.export_xlsx:
         export_xlsx_template(args.export_xlsx, dates, p_navs, s_navs)
